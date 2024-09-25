@@ -26,7 +26,14 @@ Create symbolic links to the raw data:
 ```
 ln -s ../../../raw_data/*.fastq .
 ```
-
+Load `fastqc` from Spack:
+```
+spack load fastqc
+```
+Now, we can run the program:
+```
+fastqc
+```
 ## 3. Trimming
 In this step, we will be using `skewer` to ...
 
