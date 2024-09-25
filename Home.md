@@ -28,6 +28,17 @@ ln -s ../../../raw_data/*.fastq .
 ```
 
 ## 3. Trimming
+In this step, we will be using `skewer` to ...
+
+Create a directory within `/pickett_sphinx/teaching/EPP622_2024/test2/analysis/rkraus5` for the `skewer` analysis:
+```
+mkdir 2_skewer
+cd 2_skewer
+```
+Create symbolic links to the raw data:
+```
+ln -s ../../../raw_data/*.fastq .
+```
 
 ## 4. Read Mapping
 
