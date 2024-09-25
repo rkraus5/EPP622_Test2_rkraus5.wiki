@@ -2,14 +2,35 @@ Welcome to the EPP622_Test2_rkraus5 wiki!
 
 # Test #2 Documentation
 
-## 1. Setting up directory and retreiving data
+## 1. Set Up
+### Making a personal directory
+Navigate from your home directory to the `/pickett_sphinx/teaching/EPP622_2024/test2/analysis` directory:
+```
+cd ../../pickett_sphinx/teaching/EPP622_2024/test2/analysis
+```
+Make a personal folder for your analyses:
+```
+mkdir rkraus5
+cd rkraus5
+```
 
-## 2. Quality control with `fastqc`
+## 2. Quality Control
+In this step, we will be running `fastqc` on the raw sequence data for quality control.
 
-## 3. Trimming with `skewer`
+Create a directory within `/pickett_sphinx/teaching/EPP622_2024/test2/analysis/rkraus5` for the `fastqc` analysis:
+```
+mkdir 1_fastqc
+cd 1_ fastqc
+```
+Create symbolic links to the raw data:
+```
+ln -s ../../../raw_data/*.fastq .
+```
 
-## 4. Read mapping with `bwa`
+## 3. Trimming
 
-## 5. Adding read groups
+## 4. Read Mapping
 
-## 6. Calling variants with `gatk`
+## 5. Adding Read Groups
+
+## 6. Calling Variants
