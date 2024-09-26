@@ -30,9 +30,9 @@ Load `fastqc` from Spack:
 ```
 spack load fastqc
 ```
-Now, we can run the program. Using a wildcard (*) tells the program to generate reports for all 4 of the `.fastq` files in your directory:
+Now, we can run the program. Using a wildcard (*) tells the program to run on all 4 of the `.fastq` files in your directory:
 ```
-fastqc *.fastqc
+fastqc *.fastq
 ```
 To inspect the `.html` output files, secure copy them to your personal device:
 ```
