@@ -40,10 +40,11 @@ scp rkraus5@sphinx.ag.utk.edu:/pickett_sphinx/teaching/EPP622_2024/test2/analysi
 ```
 
 ## 3. Trimming
-In this step, we will be using `skewer` to ...
+In this step, we will use `skewer` to detect and remove adapter sequences and trim sequences based on phred quality scores.
 
-Create a directory within `/pickett_sphinx/teaching/EPP622_2024/test2/analysis/rkraus5` for the `skewer` analysis:
+First, create a folder within your personal analysis directory for the `skewer` analysis:
 ```
+cd /pickett_sphinx/teaching/EPP622_2024/test2/analysis/rkraus5
 mkdir 2_skewer
 cd 2_skewer
 ```
@@ -51,6 +52,7 @@ Create symbolic links to the raw data:
 ```
 ln -s ../../../raw_data/*.fastq .
 ```
+
 
 ## 4. Read Mapping
 
