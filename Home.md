@@ -14,8 +14,8 @@ mkdir rkraus5
 cd rkraus5
 ```
 
-## 2. Quality Control
-In this step, we will be running `fastqc` on the raw sequence data for quality control.
+## 2. Quality Check
+In this step, we will be running `fastqc` on the raw sequence data to check sequence data quality.
 
 Create a directory within `/pickett_sphinx/teaching/EPP622_2024/test2/analysis/rkraus5` for the `fastqc` analysis:
 ```
