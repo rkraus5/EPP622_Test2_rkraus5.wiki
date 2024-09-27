@@ -63,7 +63,15 @@ basename=$(echo "$file" | sed 's/.fastq//g')
 $file -o $basename
 done
 ```
-
+Now we can re-run 'fastqc' on the trimmed files to double-check that it worked properly!
+```
+spack load fastqc
+fastqc *trimmed.fastq
+```
+To inspect the output files, secure copy them to your personal device:
+```
+scp rkraus5@sphinx.ag.utk.edu:/pickett_sphinx/teaching/EPP622_2024/test2/analysis/rkraus5/2_skewer/\*html .
+```
 ## 4. Read Mapping
 
 ## 5. Adding Read Groups
