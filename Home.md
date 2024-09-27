@@ -95,7 +95,7 @@ ln -s ../2_skewer/*trimmed.fastq .
 Now, load `bwa` and `samtools` using `spack`:
 ```
 spack load bwa
-spack load samtools@1.15.1
+spack load samtools@1.9%gcc@8.4.1
 ```
 Before running the programs, we will first create a script using `nano`:
 ```
