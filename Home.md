@@ -56,13 +56,12 @@ We will use a for loop to run `skewer` on all .fastq files at once:
 ```
 for file in *fastq
 do
-	BASE=$( basename $file | sed 's/.fastq//g')
-	echo $BASE
+	basename=$(echo "$file" | sed 's/.fastq//g')
 
 	/sphinx_local/software/skewer/skewer \
 	-t 2 -l 95 -Q 30 \
 	-x AGATCGGAAGAGCGGTTCAGCAGGAATGCCGAGACCGATCTCGTATGCCGTCTTCTGCTTG \
-	$file -o $BASE 
+	$file -o $basename
 done
 ```
 
