@@ -73,7 +73,47 @@ To inspect the output files, secure copy them to your personal device:
 scp rkraus5@sphinx.ag.utk.edu:/pickett_sphinx/teaching/EPP622_2024/test2/analysis/rkraus5/2_skewer/\*html .
 ```
 ## 4. Read Mapping
+In this step, we will be mapping our reads to the *Solenopsis invicta* reference genome using `bwa`.
 
+First, create a folder within your personal analysis directory for the `bwa` analysis and change into it:
+```
+cd /pickett_sphinx/teaching/EPP622_2024/test2/analysis/rkraus5
+mkdir 3_bwa
+cd 3_bwa
+```
+Next, make a new directory within your `3_bwa` directory for the *S. invicta* genome and index files, and then symbolically link these files in this new directory:
+```
+mkdir solenopsis_genome_index
+cd solenopsis_genome_index
+ln -s ../../../../../raw_data/genome/solenopsis_invicta_genome.fa.gz* .
+```
+Then, change back into your `3_bwa` directory and create symbolic links to the trimmed .fastq files in your `2_skewer` directory:
+```
+cd ../
+ln -s ../2_skewer/*trimmed.fastq .
+```
+Now, load `bwa` and `samtools` using `spack`:
+```
+spack load bwa
+spack load samtools@1.15.1
+```
+Before running the programs, we will first create a script using `nano`:
+```
+nano bwa.sh
+```
+Now, we can write a for loop to run `bwa` for each trimmed .fastq file and pipe the output to `samtools` to convert it into a BAM file:
+```
+for file in *fastq
+do
+basename=$(echo "$file" | sed 's/-trimmed.fastq//')
+bwa mem -t 10
+solenopsis_genome_index/solenopsis_invicta_genome.fa.gz \
+$file \
+| samtools sort -@ 10 -m 4G \
+-o $basename.sorted.bam
+done
+
+```
 ## 5. Adding Read Groups
 
 ## 6. Calling Variants
