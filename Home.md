@@ -125,7 +125,7 @@ samtools flagstat $file > $file.stats
 done
 ```
 ## 5. Adding Read Groups
-In order to call variants, we need to first add read group information to our sorted BAM files using the `AddOrReplaceReadGroups` tool that is bundled with `gatk`. Make sure that you are still in the '/pickett_sphinx/teaching/EPP622_2024/test2/analysis/rkraus5/3_bwa' directory:
+In order to call variants, we need to first add read group information to our sorted BAM files using the `AddOrReplaceReadGroups` tool that is bundled with `gatk`. Make sure that you are still in the `/pickett_sphinx/teaching/EPP622_2024/test2/analysis/rkraus5/3_bwa` directory:
 ```
 for file in *sorted.bam
 do
@@ -140,5 +140,13 @@ AddOrReplaceReadGroups \
 --RGPU $basename
 done
 ```
+Now that we have our sorted BAM files with read groups, we will create an index with `samtools index`:
+```
+spack load samtools@1.15.1
 
+for file in *sorted.RG.bam
+do
+samtools index $file
+done
+```
 ## 6. Calling Variants
