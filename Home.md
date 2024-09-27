@@ -106,14 +106,14 @@ Now, we can write a for loop to run `bwa` for each trimmed .fastq file and pipe 
 for file in *fastq
 do
 basename=$(echo "$file" | sed 's/-trimmed.fastq//')
-bwa mem -t 10
+bwa mem -t 10 \
 solenopsis_genome_index/solenopsis_invicta_genome.fa.gz \
 $file \
 | samtools sort -@ 10 -m 4G \
 -o $basename.sorted.bam
 done
-
 ```
+
 ## 5. Adding Read Groups
 
 ## 6. Calling Variants
