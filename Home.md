@@ -117,7 +117,7 @@ Then, to run the script:
 ```
 bash bwa.sh
 ```
-Now, we can extract stats from the sorted.bam files using `samtools flagstat` and redirect that output to a new file:
+Now, we can extract stats from the sorted.bam files using `samtools flagstat` and redirect that output to a new file. The files can then be viewed with `cat`:
 ```
 for file in *bam
 do
