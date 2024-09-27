@@ -113,7 +113,17 @@ $file \
 -o $basename.sorted.bam
 done
 ```
-
+Then, to run the script:
+```
+bash bwa.sh
+```
+Now, we can extract stats from the sorted.bam files using `samtools flagstat` and redirect that output to a new file:
+```
+for file in *bam
+do
+samtools flagstat $file > $file.stats
+done
+```
 ## 5. Adding Read Groups
 
 ## 6. Calling Variants
