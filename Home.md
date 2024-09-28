@@ -150,3 +150,34 @@ samtools index $file
 done
 ```
 ## 6. Calling Variants
+In this step, we will be using GATK's `HaplotypeCaller` to call variants for each set of reads.
+
+First, create a new directory for the `gatk` analysis and change into it:
+```
+cd /pickett_sphinx/teaching/EPP622_2024/test2/analysis/rkraus5
+mkdir 4_gatk
+cd 4_gatk
+```
+Next, create symbolic links to all of the files we need. This includes the `.sorted.RG.bam` files and their indexes, as well as some relevant reference genome files:
+```
+ln -s $(readlink -e ../3_bwa/*sorted.RG.*) .
+ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa.gz .
+ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa.gz.gzi .
+ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa.gz.fai .
+ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.dict .
+```
+Now we can call variants on each sample using GATK's `HaplotypeCaller`:
+```
+for file in *sorted.RG.bam
+do
+basename=$(echo "$file" | sed 's/.sorted.RG.bam//')
+/pickett_shared/software/gatk-4.2.6.1/gatk \
+--java-options "-Xmx4G" \
+HaplotypeCaller \
+-R solenopsis_invicta_genome.fa.gz \
+-I $file \
+-O $basename.NC_052664.1.vcf \
+-bamout $basename.sorted_NC_052664.1.RG.realigned.bam \
+-L NC_052664.1
+done
+```
