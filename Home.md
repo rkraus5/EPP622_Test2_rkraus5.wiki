@@ -150,7 +150,7 @@ samtools index $file
 done
 ```
 ## 6. Calling Variants
-In this step, we will be using GATK's `HaplotypeCaller` to call variants for each set of reads.
+In this step, we will be using GATK's `HaplotypeCaller` to call variants for each set of reads on only one chromosome. 
 
 First, create a new directory for the `gatk` analysis and change into it:
 ```
@@ -183,8 +183,105 @@ done
 ```
 Then, we can use `bcftools` to see how many SNPs and indels were called for each sample. Then, use `nano` to inspect the resulting `.txt` files:
 ```
+spack load bcftools
+
 for file in *vcf
 do
 bcftools stats $file > $file.stats.txt
 done
+```
+## 7. Genomic VCFs
+In this step, we will be using `HaplotypeCaller` to generate GVCF files for each sample, combining these files with `CombineGVCF`, calling variants on the entire genome, and finally filtering the variants.
+
+First, create a new directory for this analysis and change into it:
+```
+cd /pickett_sphinx/teaching/EPP622_2024/test2/analysis/rkraus5
+mkdir 5_gvcf
+cd 5_gvcf
+```
+Next, symbolically link all of the necessary files in this new directory:
+```
+ln -s $(readlink -e ../3_bwa/*sorted.RG.*) .
+ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa.gz .
+ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa.gz.gzi .
+ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa.gz.fai .
+ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.dict .
+```
+Then we can use `HaplotypeCaller` to generate GVCF files:
+```
+for file in *sorted.RG.bam
+do
+basename=$(echo "$file" | sed 's/.sorted.RG.bam//')
+/pickett_shared/software/gatk-4.2.6.1/gatk \
+--java-options "-Xmx4G" \
+HaplotypeCaller \
+-R solenopsis_invicta_genome.fa.gz \
+-I $file \
+-O $basename.g.vcf \
+-ERC GVCF
+done
+```
+Before we can call variants on the group of files, we need to combine the GVCFs into one file using GATK's `CombineGVCFs`. First, create a file that lists all of the samples that we will provide to GATK:
+```
+ls *.g.vcf > sample.list
+```
+Then we can run `CombineGVCFs`:
+```
+/pickett_shared/software/gatk-4.2.6.1/gatk \
+CombineGVCFs \
+-R solenopsis_invicta_genome.fa.gz \
+--variant sample.list \
+-O solenopsis_combined.g.vcf
+```
+Now, we can calculate the genotypes from the combined GVCF file using GATK's `GenotypeGVCFs`:
+```
+/pickett_shared/software/gatk-4.2.6.1/gatk \
+GenotypeGVCFs \
+-R solenopsis_invicta_genome.fa.gz  \
+-V solenopsis_combined.g.vcf \
+-O solenopsis_combined.vcf
+```
+We can use `bcftools` to calculate stats on the `.vcf` file, and then view the file with `nano` to see how many SNPs were called:
+```
+spack load bcftools
+
+bcftools stats solenopsis_combined.vcf > solenopsis_combined.vcf.stats.txt
+
+nano solenopsis_combined.vcf.stats.txt
+```
+## 8. Filtering
+In this last step, we will be filtering the variants called across the entire genome and only keeping the sites which are likely to be real.
+
+First, make a new directory for filtering and change into it:
+```
+cd /pickett_sphinx/teaching/EPP622_2024/test2/analysis/rkraus5
+mkdir 6_filter
+cd 6_filter
+```
+Next, symbolically link the reference genome and combined VCF files from the last step:
+```
+ln -s $(readlink -e ../5_gvcf/solenopsis_invicta_genome*) .
+ln -s $(readlink -e ../5_gvcf/solenopsis_combined.vcf*) .
+```
+Then we can use GATK's `VariantFiltration` to filter the SNPs and INDELs according the the suggested filters from Broad Institute:
+```
+/pickett_shared/software/gatk-4.2.6.1/gatk \
+VariantFiltration \
+-R solenopsis_invicta_genome.fa.gz  \
+-V solenopsis_combined.vcf \
+-O solenopsis_combined.GATKfilters.vcf \
+--filter-name "QD_filter" --filter-expression "QD < 2.0" \
+--filter-name "FS_filter" --filter-expression "FS > 60.0" \
+--filter-name "MQ_filter" --filter-expression "MQ < 40.0" \
+--filter-name "SOR_filter" --filter-expression "SOR > 4.0" \
+--filter-name "MQRankSum" --filter-expression "MQRankSum < -12.5" \
+--filter-name "ReadPosRankSum" --filter-expression "ReadPosRankSum < -8.0"
+```
+Finally, we can use `bcftools stats` to see how many sites passed our filter and view the resulting file with `nano`:
+```
+spack load bcftools
+
+bcftools stats -f "PASS,." solenopsis_combined.GATKfilters.vcf > solenopsis_combined.GATKfilters.vcf.stats.txt
+
+nano solenopsis_combined.GATKfilters.vcf.stats.txt
 ```
