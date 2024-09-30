@@ -181,7 +181,7 @@ HaplotypeCaller \
 -L NC_052664.1
 done
 ```
-Then, we can use `bcftools` to see how many SNPs and indels were called for each sample:
+Then, we can use `bcftools` to see how many SNPs and indels were called for each sample. Then, use `nano` to inspect the resulting `.txt` files:
 ```
 for file in *vcf
 do
