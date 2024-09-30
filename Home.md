@@ -181,3 +181,10 @@ HaplotypeCaller \
 -L NC_052664.1
 done
 ```
+Then, we can use `bcftools` to see how many SNPs and indels were called for each sample:
+```
+for file in *vcf
+do
+bcftools stats $file > $file.stats.txt
+done
+```
