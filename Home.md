@@ -3,8 +3,7 @@ Welcome to the EPP622_Test2_rkraus5 wiki!
 # Test #2 Documentation
 
 ## 1. Set Up
-### Making a personal directory
-Navigate from your home directory to the `/pickett_sphinx/teaching/EPP622_2024/test2/analysis` directory:
+To make a personal analysis directory, navigate from your home directory to the `/pickett_sphinx/teaching/EPP622_2024/test2/analysis` directory:
 ```
 cd ../../pickett_sphinx/teaching/EPP622_2024/test2/analysis
 ```
