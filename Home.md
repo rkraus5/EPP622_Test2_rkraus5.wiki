@@ -30,7 +30,7 @@ Load `fastqc` from Spack:
 ```
 spack load fastqc
 ```
-Now, we can run the program. Using a wildcard (*) tells the program to run on all 4 of the `.fastq` files in your directory:
+Now, we can run the program. Using a wildcard (*) tells the program to run on all four of the `.fastq` files in your directory:
 ```
 fastqc *.fastq
 ```
@@ -52,7 +52,7 @@ Create symbolic links to the raw data:
 ```
 ln -s ../../../raw_data/*.fastq .
 ```
-We will use a for loop to run `skewer` on all .fastq files at once:
+We will use a for loop to run `skewer` on all `.fastq` files at once:
 ```
 for file in *fastq
 do
@@ -63,7 +63,7 @@ basename=$(echo "$file" | sed 's/.fastq//g')
 $file -o $basename
 done
 ```
-Now we can re-run 'fastqc' on the trimmed files to double-check that it worked properly!
+Now we can re-run `fastqc` on the trimmed files to double-check that it worked properly!
 ```
 spack load fastqc
 fastqc *trimmed.fastq
@@ -87,7 +87,7 @@ mkdir solenopsis_genome_index
 cd solenopsis_genome_index
 ln -s ../../../../../raw_data/genome/solenopsis_invicta_genome.fa.gz* .
 ```
-Then, change back into your `3_bwa` directory and create symbolic links to the trimmed .fastq files in your `2_skewer` directory:
+Then, change back into your `3_bwa` directory and create symbolic links to the trimmed `.fastq` files in your `2_skewer` directory:
 ```
 cd ../
 ln -s ../2_skewer/*trimmed.fastq .
@@ -101,7 +101,7 @@ Before running the programs, we will first create a script using `nano`:
 ```
 nano bwa.sh
 ```
-Now, we can write a for loop to run `bwa` for each trimmed .fastq file and pipe the output to `samtools` to convert it into a BAM file:
+Now, we can write a for loop to run `bwa` for each trimmed `.fastq` file and pipe the output to `samtools` to convert it into a BAM file:
 ```
 for file in *fastq
 do
@@ -181,7 +181,7 @@ HaplotypeCaller \
 -L NC_052664.1
 done
 ```
-Then, we can use `bcftools` to see how many SNPs and indels were called for each sample. Then, use `nano` to inspect the resulting `.txt` files:
+Then, we can use `bcftools` to see how many SNPs and indels were called for each sample. Then, use `nano` to inspect the resulting files:
 ```
 spack load bcftools
 
