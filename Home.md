@@ -8,7 +8,7 @@ Navigate from your home directory to the `/pickett_sphinx/teaching/EPP622_2024/t
 ```
 cd ../../pickett_sphinx/teaching/EPP622_2024/test2/analysis
 ```
-Make a personal folder for your analyses:
+Make a personal folder for your analyses and change into it:
 ```
 mkdir rkraus5
 cd rkraus5
@@ -17,7 +17,7 @@ cd rkraus5
 ## 2. Quality Check
 In this step, we will be running `fastqc` on the raw sequence data to check sequence data quality.
 
-Create a directory within `/pickett_sphinx/teaching/EPP622_2024/test2/analysis/rkraus5` for the `fastqc` analysis:
+Create a directory within `/pickett_sphinx/teaching/EPP622_2024/test2/analysis/rkraus5` for the `fastqc` analysis and change into it:
 ```
 mkdir 1_fastqc
 cd 1_ fastqc
@@ -42,7 +42,7 @@ scp rkraus5@sphinx.ag.utk.edu:/pickett_sphinx/teaching/EPP622_2024/test2/analysi
 ## 3. Trimming
 In this step, we will use `skewer` to detect and remove adapter sequences and trim sequences based on phred quality scores.
 
-First, create a folder within your personal analysis directory for the `skewer` analysis:
+First, create a folder within your personal analysis directory for the `skewer` analysis and change into it:
 ```
 cd /pickett_sphinx/teaching/EPP622_2024/test2/analysis/rkraus5
 mkdir 2_skewer
@@ -125,7 +125,7 @@ samtools flagstat $file > $file.stats
 done
 ```
 ## 5. Adding Read Groups
-In order to call variants, we need to first add read group information to our sorted BAM files using the `AddOrReplaceReadGroups` tool that is bundled with `gatk`. Make sure that you are still in the `/pickett_sphinx/teaching/EPP622_2024/test2/analysis/rkraus5/3_bwa` directory:
+In order to call variants, we need to first add read group information to our sorted BAM files using GATK's `AddOrReplaceReadGroups` tool. Make sure that you are still in the `/pickett_sphinx/teaching/EPP622_2024/test2/analysis/rkraus5/3_bwa` directory:
 ```
 for file in *sorted.bam
 do
